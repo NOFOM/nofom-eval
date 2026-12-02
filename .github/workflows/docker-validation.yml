@@ -35,7 +35,6 @@ jobs:
             uname -a
             uv --version
             docker version
-            docker info --format 'OS={{.OSType}} memory={{.MemoryLimit}} swap={{.SwapLimit}} cpu={{.CpuCfsQuota}} pids={{.PidsLimit}}'
           } | tee "$evidence_dir/environment.txt"
           bash scripts/verify.sh --full "$output_root" "$evidence_dir/synthetic-report.json" \
             2>&1 | tee "$evidence_dir/verification.txt"
