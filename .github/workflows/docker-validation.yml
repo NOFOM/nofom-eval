@@ -1,0 +1,49 @@
+name: Linux Docker validation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out the selected candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Set up the validation tools
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        with:
+          version: "0.13.12"
+          python-version: "3.13.18"
+          enable-cache: false
+      - name: Run the locked tests and synthetic Docker smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence_dir="$RUNNER_TEMP/nofom-docker-evidence"
+          mkdir -p "$evidence_dir"
+          output_root="$(mktemp -d "$RUNNER_TEMP/nofom-output.XXXXXX")"
+          trap 'if mountpoint -q "$output_root"; then sudo umount "$output_root"; fi' EXIT
+          sudo mount -t tmpfs -o "size=64m,mode=0700,uid=$(id -u),gid=$(id -g),nodev,nosuid" tmpfs "$output_root"
+          {
+            git rev-parse HEAD
+            uname -a
+            uv --version
+            docker version
+            docker info --format 'OS={{.OSType}} memory={{.MemoryLimit}} swap={{.SwapLimit}} cpu={{.CpuCfsQuota}} pids={{.PidsLimit}}'
+          } | tee "$evidence_dir/environment.txt"
+          bash scripts/verify.sh --full "$output_root" "$evidence_dir/synthetic-report.json" \
+            2>&1 | tee "$evidence_dir/verification.txt"
+      - name: Retain the synthetic validation evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: nofom-docker-validation
+          path: ${{ runner.temp }}/nofom-docker-evidence
+          if-no-files-found: warn
+          retention-days: 14
