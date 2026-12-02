@@ -1,6 +1,3 @@
-# SPDX-FileCopyrightText: 2026 Global Initiative on AI for Health (GI-AI4H)
-# SPDX-License-Identifier: BSD-3-Clause
-
 """Runtime configuration.
 
 Every value comes from the environment, and the sandbox envelope in particular

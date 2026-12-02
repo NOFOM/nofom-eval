@@ -1,6 +1,3 @@
-# SPDX-FileCopyrightText: 2026 Global Initiative on AI for Health (GI-AI4H)
-# SPDX-License-Identifier: BSD-3-Clause
-
 """`/input/index.json` and `/output/predictions.json` parsing."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Global Initiative on AI for Health (GI-AI4H)
+# SPDX-License-Identifier: BSD-3-Clause
+
 [project]
 name = "nofom-eval"
 version = "0.1.0"

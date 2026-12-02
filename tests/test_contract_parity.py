@@ -1,6 +1,3 @@
-# SPDX-FileCopyrightText: 2026 Global Initiative on AI for Health (GI-AI4H)
-# SPDX-License-Identifier: BSD-3-Clause
-
 """The Pydantic mirror must not drift from the TypeScript source of truth.
 
 The queue message, the failure taxonomy and the outbox payload are defined in

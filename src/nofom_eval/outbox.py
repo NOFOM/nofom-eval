@@ -1,6 +1,3 @@
-# SPDX-FileCopyrightText: 2026 Global Initiative on AI for Health (GI-AI4H)
-# SPDX-License-Identifier: BSD-3-Clause
-
 """The result outbox — `POST /v2/submissions/:id/result` (contract §5).
 
 Authenticated with a Cognito machine-to-machine bearer token: the client id,

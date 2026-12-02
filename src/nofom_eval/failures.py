@@ -1,6 +1,3 @@
-# SPDX-FileCopyrightText: 2026 Global Initiative on AI for Health (GI-AI4H)
-# SPDX-License-Identifier: BSD-3-Clause
-
 """Failure classification and the operator-detail vocabulary.
 
 Two jobs, both of them boundary logic:

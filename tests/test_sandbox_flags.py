@@ -1,6 +1,3 @@
-# SPDX-FileCopyrightText: 2026 Global Initiative on AI for Health (GI-AI4H)
-# SPDX-License-Identifier: BSD-3-Clause
-
 """The sandbox envelope, asserted as arguments.
 
 There is no Docker daemon in most environments this suite runs in, so the §4

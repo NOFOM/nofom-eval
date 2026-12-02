@@ -1,6 +1,3 @@
-# SPDX-FileCopyrightText: 2026 Global Initiative on AI for Health (GI-AI4H)
-# SPDX-License-Identifier: BSD-3-Clause
-
 """Shared fixtures and fakes.
 
 Two kinds of test live in this suite and the difference is deliberate:
