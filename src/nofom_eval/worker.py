@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Global Initiative on AI for Health (GI-AI4H)
+# SPDX-License-Identifier: BSD-3-Clause
+
 """Inherited queue worker entry point: `python -m nofom_eval.worker`.
 
 Startup is deliberately fail-fast. A runner that cannot read its envelope, reach

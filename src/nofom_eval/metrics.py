@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Global Initiative on AI for Health (GI-AI4H)
+# SPDX-License-Identifier: BSD-3-Clause
+
 """Run metrics.
 
 The per-run wall clock is published to `OCI_METRICS_NAMESPACE` /

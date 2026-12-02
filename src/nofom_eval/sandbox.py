@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Global Initiative on AI for Health (GI-AI4H)
+# SPDX-License-Identifier: BSD-3-Clause
+
 """The sandbox — pull by digest, run sealed, hard-kill, clean up (contract §4).
 
 Every control in §4 is applied here and read from configuration, never

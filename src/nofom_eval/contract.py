@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Global Initiative on AI for Health (GI-AI4H)
+# SPDX-License-Identifier: BSD-3-Clause
+
 """Wire contract — the Pydantic mirror of the shared Zod schemas.
 
 The queue message, the failure taxonomy and the outbox payload are defined once

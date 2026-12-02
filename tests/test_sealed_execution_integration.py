@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Global Initiative on AI for Health (GI-AI4H)
+# SPDX-License-Identifier: BSD-3-Clause
+
 """The sealed-execution controls, proven against a real Docker daemon (§7).
 
 Eight controls cannot be proven without a daemon: egress really blocked, the

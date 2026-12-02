@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Global Initiative on AI for Health (GI-AI4H)
+# SPDX-License-Identifier: BSD-3-Clause
+
 """The consume loop: long-poll, validate, run, POST, delete.
 
 Message lifecycle, which is the whole reliability story:

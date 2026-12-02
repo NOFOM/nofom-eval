@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Global Initiative on AI for Health (GI-AI4H)
+# SPDX-License-Identifier: BSD-3-Clause
+
 """`/input` — the read-only evaluation inputs (contract §3).
 
 The data is host-resident: the runner mounts a directory that already exists on

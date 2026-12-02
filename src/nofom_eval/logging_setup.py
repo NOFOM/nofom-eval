@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Global Initiative on AI for Health (GI-AI4H)
+# SPDX-License-Identifier: BSD-3-Clause
+
 """Structured JSON logging, matching the API's pino output shape closely enough
 that one CloudWatch Insights query reads both.
 

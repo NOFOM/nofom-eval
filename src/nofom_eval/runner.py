@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Global Initiative on AI for Health (GI-AI4H)
+# SPDX-License-Identifier: BSD-3-Clause
+
 """One sealed run, start to finish.
 
 `SealedRunner.run` turns a validated queue message into the outbox body for that

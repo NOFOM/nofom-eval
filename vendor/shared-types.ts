@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Global Initiative on AI for Health (GI-AI4H)
+// SPDX-License-Identifier: BSD-3-Clause
+
 import { z } from 'zod';
 import type { EmailDomainCategory } from './email-domain.js';
 import { ScoreAttributionSchema } from './evaluation-route.js';

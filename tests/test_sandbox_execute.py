@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Global Initiative on AI for Health (GI-AI4H)
+# SPDX-License-Identifier: BSD-3-Clause
+
 """Run behaviour with the Docker client mocked: digest enforcement, the kill
 paths, cleanup, and the heartbeat.
 
