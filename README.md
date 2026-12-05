@@ -1,6 +1,6 @@
 # NOFOM Eval
 
-NOFOM Eval is an evaluation toolkit for health AI research. It scores indexed classification predictions and exports a local aggregate JSON report. An optional Linux Docker workflow executes digest-pinned models before scoring. The standalone CLI has no FMAX dependency. An external orchestrator can invoke the same command.
+Flapmax (FLAPMX LLC) develops NOFOM Eval, an evaluation toolkit for health AI research. It scores indexed classification predictions and exports a local aggregate JSON report. An optional Linux Docker workflow executes digest-pinned models before scoring. The standalone CLI has no FMAX dependency. An external orchestrator can invoke the same command.
 
 ## Run the synthetic example
 
@@ -23,4 +23,4 @@ When citing NOFOM Eval, credit the presentation that introduced the evaluation h
 
 Dave Ojika. “NOFOM: A hardened execution harness for health-AI evaluation.” Conference presentation, GI-AI4H Benchmarking Challenge, Third Meeting of the Global Initiative on AI for Health, Hangzhou, China, 18 September 2026. Flapmax / NOFOM. [Session information](https://competition.aiforgood.itu.int/web/challenges/challenge-page/493/overview).
 
-Software: FLAPMX LLC. *NOFOM Eval*, version 0.1.0. [Source repository](https://github.com/NOFOM/nofom-eval).
+Software: Flapmax. *NOFOM Eval*, version 0.1.0. [Source repository](https://github.com/NOFOM/nofom-eval).
