@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Flapmax (FLAPMX LLC)
+# SPDX-License-Identifier: BSD-3-Clause
 """CLI wiring tests with a fake runner; these do not prove Docker isolation."""
 import json
 import os

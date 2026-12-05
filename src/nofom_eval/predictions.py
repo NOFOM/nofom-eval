@@ -1,4 +1,5 @@
 # SPDX-FileCopyrightText: 2026 Global Initiative on AI for Health (GI-AI4H)
+# SPDX-FileCopyrightText: 2026 Flapmax (FLAPMX LLC)
 # SPDX-License-Identifier: BSD-3-Clause
 
 """`/output/predictions.json` — reading and validating the run's only artefact.

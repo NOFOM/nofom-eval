@@ -18,3 +18,8 @@ bash scripts/verify.sh --full /path/to/private-tmpfs synthetic-docker-report.jso
 For an evaluation, provide a dispatch conforming to `SealedRunMessage` and set `routeVersion` to `nofom-eval-0.1.0`. The CLI expects the task under `--input-root` and requires `--labels` outside the input and output mounts. The image reference must be digest pinned. The local CLI makes no callback. Use the included demo for the full example with a throwaway loopback registry. Keep model images, benchmark inputs and report paths under operator control.
 
 The inherited queue worker can be called explicitly as `python -m nofom_eval.worker`; it has its own AWS-backed deployment and outbox workflow. The standalone path requires neither AWS service credentials nor the upstream application.
+
+<!--
+SPDX-FileCopyrightText: 2026 Flapmax (FLAPMX LLC)
+SPDX-License-Identifier: BSD-3-Clause
+-->

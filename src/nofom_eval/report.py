@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Flapmax (FLAPMX LLC)
+# SPDX-License-Identifier: BSD-3-Clause
 """Aggregate scoring and private report export."""
 
 import json

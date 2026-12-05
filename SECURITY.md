@@ -7,3 +7,8 @@ Configured model controls include no external network, read-only root and input,
 Keep labels outside mounts and use an operator-owned report directory. Aggregation alone can leak information on small cohorts or through repeated queries. The distribution is scoped to research and synthetic demonstrations. Clinical use requires independent validation, approved data rights and a disclosure, access and retention policy for the deployment.
 
 Use the private security-reporting channel configured by the repository maintainers before public disclosure of a vulnerability. Include the affected version and a concise description. Keep patient material, credentials, private labels and model artifacts out of reports.
+
+<!--
+SPDX-FileCopyrightText: 2026 Flapmax (FLAPMX LLC)
+SPDX-License-Identifier: BSD-3-Clause
+-->

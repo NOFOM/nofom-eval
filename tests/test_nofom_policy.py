@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Flapmax (FLAPMX LLC)
+# SPDX-License-Identifier: BSD-3-Clause
 from dataclasses import replace
 import pytest
 from tests.conftest import make_settings, make_message

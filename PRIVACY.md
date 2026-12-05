@@ -11,3 +11,8 @@ The standalone workflow has no callback to Flapmax. The separately invoked AWS q
 The software demonstration uses synthetic inputs. Before any deployment involving personal or clinical data, the deploying organization must assess applicable law, authorization, safeguards, retention and disclosure for its intended use.
 
 See [security and privacy controls](SECURITY.md) and the [operator guide](docs/OPERATOR.md).
+
+<!--
+SPDX-FileCopyrightText: 2026 Flapmax (FLAPMX LLC)
+SPDX-License-Identifier: BSD-3-Clause
+-->

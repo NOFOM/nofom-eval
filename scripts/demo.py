@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Flapmax (FLAPMX LLC)
+# SPDX-License-Identifier: BSD-3-Clause
 """Real Docker smoke test. Synthetic numeric fixtures, NOT retinal data or a trained model."""
 import argparse
 import json
