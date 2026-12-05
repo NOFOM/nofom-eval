@@ -16,3 +16,11 @@ uv run --locked nofom-eval score --task examples/synthetic \
 The example covers four of five indexed items and scores three correctly. The report records coverage (0.8), accuracy over all items (0.6), and accuracy among submitted predictions (0.75). An abstention counts as uncovered and lowers overall accuracy. The example uses abstract integer classes and provides an end-to-end software check.
 
 See [operator documentation](docs/OPERATOR.md), [security](SECURITY.md), and [upstream attribution](NOTICE.md), and the [software bill of materials](sbom.cdx.json).
+
+## Citation
+
+When citing NOFOM Eval, credit the presentation that introduced the evaluation harness:
+
+Dave Ojika. “NOFOM: A hardened execution harness for health-AI evaluation.” Conference presentation, GI-AI4H Benchmarking Challenge, Third Meeting of the Global Initiative on AI for Health, Hangzhou, China, 18 September 2026. Flapmax / NOFOM. [Session information](https://competition.aiforgood.itu.int/web/challenges/challenge-page/493/overview).
+
+Software: FLAPMX LLC. *NOFOM Eval*, version 0.1.0. [Source repository](https://github.com/NOFOM/nofom-eval).
