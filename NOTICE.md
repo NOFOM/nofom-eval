@@ -4,10 +4,8 @@ NOFOM Eval adapts the sealed-execution worker from the Global Initiative on AI f
 
 The upstream record credits **team NOFOM (Dave Ojika, Flapmax)** with reporting containment weaknesses while adapting the Phase 1 reference runner. Upstream incorporated related fixes in PR #515, merged September 9, 2026, at 07:59 UTC as commit `0eec2a65ae7fd1e1240c44f7769e9293d075306b`. The PR clarifies that image pruning already existed on the normal path. The fix extended it to startup failure. [Issue #514](https://github.com/FG-AI4H/oci-platform/issues/514) · [Merged PR #515](https://github.com/FG-AI4H/oci-platform/pull/515)
 
-FLAPMX LLC is the intended steward for NOFOM Eval. The upstream credit records the technical contribution. Contributor ownership and additional participation obligations require separate documentary verification before release.
+FLAPMX LLC is the intended steward for NOFOM Eval. The upstream credit records the technical contribution.
 
 ## Ownership and redistribution
 
 The project LICENSE identifies FLAPMX LLC for its original contributions to NOFOM Eval. Redistribution of the inherited OCI Platform code is permitted under the BSD-3-Clause terms in LICENSE. Dependencies carry their respective licenses. The candidate includes abstract synthetic examples and excludes the canonical clinical schema, retinal benchmark and PAHO-derived clinical assets.
-
-Before public release, the release owner must confirm coverage of project-specific contributions in the private Contributions schedule and resolve any applicable participation or confidentiality terms. Signed records are kept separately from this repository.
