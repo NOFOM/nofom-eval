@@ -10,6 +10,35 @@ def check(v):
     if not v:raise ValueError('Workload did not match frozen configuration')
 def sha(path):
     with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def cgroup_record():
+    # Trusted, fixed public profiling build only. Export numeric counters and flags.
+    root=Path('/sys/fs/cgroup')
+    out={}
+    def read(file):
+        try:return (root/file).read_text().strip()
+        except OSError:return ''
+    for key in ['memory.peak','memory.current','memory.max','memory.swap.max','pids.max','pids.peak','pids.current']:
+        v=read(key)
+        out[key]=int(v) if v.isdigit() else None
+    cap=read('cpu.max').split()
+    out['cpuQuota']=int(cap[0])/int(cap[1]) if len(cap)==2 and cap[0].isdigit() else None
+    cpu=dict(x.split() for x in read('cpu.stat').splitlines())
+    for k in ['usage_usec','throttled_usec','nr_throttled']:
+        out[k]=int(cpu[k]) if k in cpu else None
+    for kind in ['rbytes','wbytes']:
+        txt=read('io.stat')
+        out[kind]=sum(int(v.split('=')[1]) for v in txt.split() if v.startswith(kind+'=')) if txt else None
+    st=os.statvfs('/output')
+    out['tmpfsCapacityBytes']=st.f_blocks*st.f_frsize
+    out['outputBytes']=Path('/output/predictions.json').stat().st_size
+    out['allocatedBytes']=Path('/output/predictions.json').stat().st_blocks*512
+    for k in ['/','/input','/output']:out['readOnly'+k]=bool(os.statvfs(k).f_flag & os.ST_RDONLY)
+    out['uid']=os.getuid()
+    lines=Path('/proc/net/dev').read_text().splitlines()[2:]
+    out['nonLoopbackInterfaces']=sum(x.split(':')[0].strip()!='lo' for x in lines)
+    for i,k in [(0,'rxBytes'),(8,'txBytes')]:
+        out[k]=sum(int(x.split(':')[1].split()[i]) for x in lines)
+    return out
 def grading():
     mode = sys.argv[1] if len(sys.argv)>1 else 'normal'
     threads=int(sys.argv[2]) if len(sys.argv)>2 else 1
@@ -55,5 +84,5 @@ def grading():
         extra={'processCpuMs':(ru.ru_utime+ru.ru_stime)*1000,'maxRSSKiB':ru.ru_maxrss,
                'readBlocks':ru.ru_inblock,'writeBlocks':ru.ru_oublock,'rchar':io['rchar'],'wchar':io['wchar'],
                'model_sha256':sha(model),'entry_sha256':sha(base/'grade.py'),'bridge_sha256':sha(base/'bridge.so')}
-        (output/'research-only.json').write_text(json.dumps(dict(**extra,engine=engine.version().decode(),numpy=np.__version__,pillow=PIL.__version__,threads=threads,init_ms=init/1e6,infer=summary(timings),prepare=summary(prep))))
+        (output/'research-only.json').write_text(json.dumps(dict(**extra,cgroup=cgroup_record(),engine=engine.version().decode(),numpy=np.__version__,pillow=PIL.__version__,threads=threads,init_ms=init/1e6,infer=summary(timings),prepare=summary(prep))))
 if __name__=='__main__':grading()

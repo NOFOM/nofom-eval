@@ -51,6 +51,12 @@ def load_modules():
     from nofom_eval import cli
     return cli
 
+def local_rx():
+    f=Path('/sys/class/net/lo/statistics/rx_bytes')
+    return int(f.read_text()) if f.is_file() else None
+def local_diff(before):
+    after=local_rx()
+    return after-before if after is not None and before is not None else None
 def elapsed(t):return round((time.perf_counter()-t)*1000,4)
 def timestamp(iso):return dt.datetime.fromisoformat(iso.replace('Z','+00:00')).timestamp()
 def inspect_policy(attr):
@@ -67,7 +73,9 @@ class Meter:
     def __init__(self,client):
         self.client=client;self.images=self;self.containers=self;self.report={}
     def pull(self,ref):
+        before=local_rx()
         t=time.perf_counter();image=self.client.images.pull(ref);self.report['pullMs']=elapsed(t)
+        self.report['hostLoopbackRxChangeDuringPull']=local_diff(before)
         self.image_id=image.id
         return image
     def run(self,*args,**kw):
@@ -94,12 +102,15 @@ class Meter:
 
 def plain(client,ref,task,profile,limit_settings=None):
     start=time.perf_counter()
+    before=local_rx()
     image=client.images.pull(ref)
+    change=local_diff(before)
     try:
         pred,stats=plain_run(client,ref,task,profile,limit_settings,start,image)
     finally:
         client.images.remove(image.id,force=True)
     stats["elapsedMs"]=elapsed(start)
+    stats["hostLoopbackRxChangeDuringPull"]=change
     return pred,stats
 
 def plain_run(client,ref,task,profile,limit_settings,start,image):
@@ -203,6 +214,7 @@ def run(tmpfs):
             debian=next(x for x in base.attrs['RepoDigests'] if x.split('@')[0].split('/')[-1]=='debian')
             recipe=app/'Dockerfile'
             recipe.write_text(recipe.read_text().replace('debian:trixie-slim',debian))
+            print('Building the public benchmark image',flush=True)
             image,_=client.images.build(path=str(app),tag=repo+':research',rm=True,pull=False)
             image_size=image.attrs['Size']
             digest=None
@@ -214,7 +226,8 @@ def run(tmpfs):
             ref=repo+'@'+digest
             client.images.remove(image.id,force=True)
             rows=[];stable=True;checks=[]
-            for i in range(6):
+            for i in range(9):
+                print('Contract pair',i,flush=True)
                 runs={}
                 for name in (('plain','sealed') if i%2==0 else ('sealed','plain')):
                     runs[name]=plain(client,ref,task,False) if name=='plain' else controlled(cli,client,ref,task,settings)
@@ -225,13 +238,22 @@ def run(tmpfs):
                 if i:rows.append(dict(order=list(runs),agreement=comp,plain=runs['plain'][1],sealed=runs['sealed'][1]))
                 else:warmup=comp
             profiles=[]
-            for i in range(4):
-                a,base=plain(client,ref,task,True)
-                b,sealed_profile=plain(client,ref,task,True,settings)
+            for i in range(6):
+                print('Instrumentation pair',i,flush=True)
+                if i%2:
+                    b,sealed_profile=plain(client,ref,task,True,settings)
+                    a,base=plain(client,ref,task,True)
+                else:
+                    a,base=plain(client,ref,task,True)
+                    b,sealed_profile=plain(client,ref,task,True,settings)
                 stable &= (a==b==anchor)
                 checks.append(dict(plain=pair(anchor,a)['changed'],controlledMirror=pair(anchor,b)['changed']))
                 for key in ['entry_sha256','bridge_sha256','model_sha256','engine','threads']:
                     ensure(base['instrumented'][key]==sealed_profile['instrumented'][key])
+                cg=sealed_profile['instrumented']['cgroup']
+                ensure(cg['memory.max']==2**32 and cg['cpuQuota']==2 and cg['pids.max']==512 and
+                       cg['tmpfsCapacityBytes']==64*1024**2 and cg['uid']==65534 and cg['nonLoopbackInterfaces']==0 and
+                       cg['readOnly/'] and cg['readOnly/input'] and not cg['readOnly/output'], 'in-container limits differ')
                 profiles.append(dict(plaintext=base,isolatedMirror=sealed_profile))
             report=dict(scope='public provider engineering test only',platformApproval=None,hiddenLabelScores=None,
                 routeSource='436806c3a06d3df19910317544a67eb597fe3964',baseDigest=debian,recordedUTC=dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -256,4 +278,8 @@ if __name__=='__main__':
     with opt.result.open('x') as f:json.dump(report,f,indent=2)
     print(json.dumps(dict(stable=report['stable'],digest=report['imageDigest'],pairs=len(report['rows']),medianMs={
         k:statistics.median(x[k]['elapsedMs'] for x in report['rows']) for k in ('plain','sealed')}),sort_keys=True))
+    # Only this fixed, public workload and only aggregate, numeric diagnostic fields.
+    data=json.dumps(report,separators=(',',':'),sort_keys=True)
+    for n in range(0,len(data),2100):
+        print('NOFOM_PUBLIC_AGGREGATES='+data[n:n+2100])
     ensure(report['stable'],'ordinal mismatch, preserve the report')
