@@ -3,7 +3,7 @@ No upload of results, no held-out labels. Never substitute untrusted images.
 """
 from pathlib import Path
 import hashlib, json, tempfile, time, datetime as dt, uuid, subprocess, sys, os, shutil, platform
-import statistics, fcntl, argparse, urllib.request, concurrent.futures as cf
+import threading, statistics, fcntl, argparse, urllib.request, concurrent.futures as cf
 HERE=Path(__file__).resolve().parent
 def ensure(ok,msg='check failed'):
     if not ok:raise RuntimeError(msg)
@@ -151,7 +151,41 @@ def plain_run(client,ref,task,profile,limit_settings,start,image):
     stats['elapsedPrePruneMs']=elapsed(start)
     return pred,stats
 
-def controlled(cli,client,ref,task,settings):
+def run_experimental_wakeup(runner,msg,meter):
+    # Optional research arm. All Docker calls are real. Pass the built-in sleep
+    # callback a bounded Event.wait, changing only the notification mechanism.
+    # The production module is never patched on disk. Run serially on a dedicated worker.
+    from nofom_eval import runner as module
+    original=module.execute
+    notified=threading.Event()
+    observer=None
+    def listen():
+        try:
+            answer=meter.c.wait(timeout=msg.timeoutSec+5)
+            if type(answer.get('StatusCode')) is int:notified.set()
+        except Exception:
+            pass  # A missed notification leaves the ordinary polling interval in force.
+    def sleep(seconds):
+        nonlocal observer
+        if observer is None:
+            observer=threading.Thread(target=listen,daemon=True)
+            observer.start()
+        if notified.is_set():
+            # If Docker could not refresh state after exit, never busy-loop.
+            time.sleep(seconds)
+        else:
+            notified.wait(timeout=seconds)
+    def hook(*args,**kwargs):
+        return original(*args,**kwargs,sleep=sleep)
+    module.execute=hook
+    try:
+        return runner.run(msg)
+    finally:
+        module.execute=original
+        if observer is not None:observer.join(timeout=1)
+        meter.report['eventObserved']=notified.is_set()
+
+def controlled(cli,client,ref,task,settings,early=False):
     from docker.errors import NotFound
     uid=str(uuid.uuid4())
     msg=cli.SealedRunMessage.model_validate(dict(submissionId=uid,taskSlug=task.name,
@@ -162,7 +196,9 @@ def controlled(cli,client,ref,task,settings):
     cli.validate_policy(settings,msg)
     meter=Meter(client)
     runner=cli.SealedRunner(settings,meter,cli.LocalMetrics(),collect_model_logs=False)
-    t=time.perf_counter();res=runner.run(msg);meter.report['elapsedMs']=elapsed(t)
+    t=time.perf_counter()
+    res=run_experimental_wakeup(runner,msg,meter) if early else runner.run(msg)
+    meter.report['elapsedMs']=elapsed(t)
     if res.failure:raise RuntimeError(res.failure.code.value)
     ensure(res.predictions and res.routeVersion==cli.VERSION)
     ensure(all(meter.report['policy'].values()),'required control missing')
@@ -255,7 +291,17 @@ def run(tmpfs):
                        cg['tmpfsCapacityBytes']==64*1024**2 and cg['uid']==65534 and cg['nonLoopbackInterfaces']==0 and
                        cg['readOnly/'] and cg['readOnly/input'] and not cg['readOnly/output'], 'in-container limits differ')
                 profiles.append(dict(plaintext=base,isolatedMirror=sealed_profile))
-            report=dict(scope='public provider engineering test only',platformApproval=None,hiddenLabelScores=None,
+            comparison=[]
+            for i in range(9):
+                print("Timing pair",i,flush=True)
+                arms={}
+                for early in ((False,True) if i%2==0 else (True,False)):
+                    prediction,data=controlled(cli,client,ref,task,settings,early=early)
+                    data['changesVsPlain']=pair(anchor,prediction)['changed']
+                    arms['event' if early else 'poll']=data
+                if i:comparison.append(dict(order=list(arms),**arms))
+            timingStable=all(x[k]['changesVsPlain']==0 for x in comparison for k in ('event','poll'))
+            report=dict(timingExperiment=comparison,timingStable=timingStable,scope='public provider engineering test only',platformApproval=None,hiddenLabelScores=None,
                 routeSource='436806c3a06d3df19910317544a67eb597fe3964',baseDigest=debian,recordedUTC=dt.datetime.now(dt.timezone.utc).isoformat(),
                 modelSHA256=load(HERE/'assets.json')['model.onnx']['sha256'],contractWarmup=warmup,profileChanges=checks,stable=stable,
                 task=task.name,inputSHA256=fingerprint,version=cli.VERSION,imageDigest=digest,imageSizeBytes=image_size,
@@ -282,4 +328,4 @@ if __name__=='__main__':
     data=json.dumps(report,separators=(',',':'),sort_keys=True)
     for n in range(0,len(data),2100):
         print('NOFOM_PUBLIC_AGGREGATES='+data[n:n+2100])
-    ensure(report['stable'],'ordinal mismatch, preserve the report')
+    ensure(report['stable'] and report['timingStable'],'ordinal mismatch, preserve the report')
