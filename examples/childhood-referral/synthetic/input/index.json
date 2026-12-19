@@ -1,0 +1,254 @@
+{
+  "numClasses": 3,
+  "items": [
+    {
+      "id": "FIC-9050693",
+      "ageBand": "15-19",
+      "course": "short",
+      "codes": [
+        "finding-X",
+        "finding-Y"
+      ],
+      "recordComplete": true
+    },
+    {
+      "id": "FIC-9334033",
+      "ageBand": "15-19",
+      "course": "unknown",
+      "codes": [
+        "finding-X",
+        "finding-Y",
+        "finding-Z"
+      ],
+      "recordComplete": true
+    },
+    {
+      "id": "FIC-6002216",
+      "ageBand": "10-14",
+      "course": "unknown",
+      "codes": [
+        "finding-W",
+        "finding-Y",
+        "finding-Z"
+      ],
+      "recordComplete": true
+    },
+    {
+      "id": "FIC-1754511",
+      "ageBand": "15-19",
+      "course": "persistent",
+      "codes": [
+        "finding-Y",
+        "finding-Z"
+      ],
+      "recordComplete": true
+    },
+    {
+      "id": "FIC-5633470",
+      "ageBand": "15-19",
+      "course": "unknown",
+      "codes": [
+        "finding-Y"
+      ],
+      "recordComplete": true
+    },
+    {
+      "id": "FIC-9660010",
+      "ageBand": "15-19",
+      "course": "unknown",
+      "codes": [
+        "finding-Y",
+        "finding-Z"
+      ],
+      "recordComplete": true
+    },
+    {
+      "id": "FIC-6224404",
+      "ageBand": "5-9",
+      "course": "unknown",
+      "codes": [
+        "finding-W",
+        "finding-Z"
+      ],
+      "recordComplete": true
+    },
+    {
+      "id": "FIC-4053844",
+      "ageBand": "0-4",
+      "course": "unknown",
+      "codes": [
+        "finding-W",
+        "finding-X",
+        "finding-Y"
+      ],
+      "recordComplete": true
+    },
+    {
+      "id": "FIC-8467049",
+      "ageBand": "10-14",
+      "course": "persistent",
+      "codes": [
+        "finding-X",
+        "finding-Y"
+      ],
+      "recordComplete": true
+    },
+    {
+      "id": "FIC-1945877",
+      "ageBand": "0-4",
+      "course": "persistent",
+      "codes": [
+        "finding-X",
+        "finding-Y",
+        "finding-Z"
+      ],
+      "recordComplete": true
+    },
+    {
+      "id": "FIC-8160541",
+      "ageBand": "0-4",
+      "course": "unknown",
+      "codes": [
+        "finding-W",
+        "finding-Z"
+      ],
+      "recordComplete": true
+    },
+    {
+      "id": "FIC-8374285",
+      "ageBand": "15-19",
+      "course": "unknown",
+      "codes": [
+        "finding-W",
+        "finding-X"
+      ],
+      "recordComplete": true
+    },
+    {
+      "id": "FIC-3378382",
+      "ageBand": "5-9",
+      "course": "persistent",
+      "codes": [
+        "finding-X",
+        "finding-Y",
+        "finding-Z"
+      ],
+      "recordComplete": false
+    },
+    {
+      "id": "FIC-8923222",
+      "ageBand": "10-14",
+      "course": "persistent",
+      "codes": [
+        "finding-W",
+        "finding-Y",
+        "finding-Z"
+      ],
+      "recordComplete": true
+    },
+    {
+      "id": "FIC-8349027",
+      "ageBand": "5-9",
+      "course": "persistent",
+      "codes": [
+        "finding-W",
+        "finding-Z"
+      ],
+      "recordComplete": true
+    },
+    {
+      "id": "FIC-5596297",
+      "ageBand": "5-9",
+      "course": "unknown",
+      "codes": [
+        "finding-Z"
+      ],
+      "recordComplete": true
+    },
+    {
+      "id": "FIC-6951689",
+      "ageBand": "15-19",
+      "course": "persistent",
+      "codes": [
+        "finding-W",
+        "finding-Y"
+      ],
+      "recordComplete": true
+    },
+    {
+      "id": "FIC-3920760",
+      "ageBand": "5-9",
+      "course": "persistent",
+      "codes": [
+        "finding-W",
+        "finding-X",
+        "finding-Y"
+      ],
+      "recordComplete": true
+    },
+    {
+      "id": "FIC-8675409",
+      "ageBand": "10-14",
+      "course": "persistent",
+      "codes": [
+        "finding-X",
+        "finding-Z"
+      ],
+      "recordComplete": true
+    },
+    {
+      "id": "FIC-4006854",
+      "ageBand": "15-19",
+      "course": "unknown",
+      "codes": [
+        "finding-W",
+        "finding-X",
+        "finding-Y"
+      ],
+      "recordComplete": true
+    },
+    {
+      "id": "FIC-1976018",
+      "ageBand": "5-9",
+      "course": "short",
+      "codes": [
+        "finding-X",
+        "finding-Y",
+        "finding-Z"
+      ],
+      "recordComplete": true
+    },
+    {
+      "id": "FIC-3617735",
+      "ageBand": "15-19",
+      "course": "unknown",
+      "codes": [
+        "finding-W",
+        "finding-Y",
+        "finding-Z"
+      ],
+      "recordComplete": true
+    },
+    {
+      "id": "FIC-1325944",
+      "ageBand": "10-14",
+      "course": "short",
+      "codes": [
+        "finding-W",
+        "finding-X",
+        "finding-Y"
+      ],
+      "recordComplete": true
+    },
+    {
+      "id": "FIC-7525870",
+      "ageBand": "10-14",
+      "course": "persistent",
+      "codes": [
+        "finding-X",
+        "finding-Y"
+      ],
+      "recordComplete": true
+    }
+  ]
+}

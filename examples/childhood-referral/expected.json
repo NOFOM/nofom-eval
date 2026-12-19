@@ -1,0 +1,64 @@
+{
+  "scope": "fabricated reference labels and scripted responses, no clinical or model inference",
+  "task": "one urgency level per structured encounter",
+  "rows": [
+    "scheduled",
+    "priority",
+    "immediate"
+  ],
+  "columns": [
+    "scheduled",
+    "priority",
+    "immediate",
+    "unanswered"
+  ],
+  "confusion": [
+    [
+      6,
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      6,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      5,
+      1
+    ]
+  ],
+  "encounters": 24,
+  "answered": 23,
+  "correct": 17,
+  "inputFormats": 2,
+  "coverage": 0.9583,
+  "qwkOnAnswered": 0.5988,
+  "exactAgreementOnAnswered": 0.7391,
+  "underprioritized": 3,
+  "overprioritized": 3,
+  "priorityOrHigher": {
+    "truePositivesAmongAnswered": 13,
+    "referencePositivesAnswered": 15,
+    "referencePositivesTotal": 16,
+    "sensitivityOnAnswered": 0.8667,
+    "specificityOnAnswered": 0.75
+  },
+  "immediate": {
+    "truePositivesAmongAnswered": 5,
+    "referencePositivesAnswered": 7,
+    "referencePositivesTotal": 8,
+    "sensitivityOnAnswered": 0.7143,
+    "specificityOnAnswered": 0.875
+  },
+  "immediateCalledScheduled": 1,
+  "immediateCalledPriority": 1,
+  "immediateUnanswered": 1,
+  "immediateIdentifiedAcrossAll": 0.625,
+  "fallback": "unanswered requires human review, no automatic default",
+  "clinicalValidation": false
+}

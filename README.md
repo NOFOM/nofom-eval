@@ -49,6 +49,30 @@ These results measure agreement between execution modes. The public model produc
 
 [Reproduction instructions](research/idrid/README.md) · [Primary benchmark run](https://github.com/NOFOM/nofom-eval/actions/runs/50406951587) · [Original benchmark code](https://github.com/NOFOM/nofom-eval/tree/ae762d87fe210bec1b3e58a222286e100ebb656d/research/idrid)
 
+## Demo (Synthetic): Childhood Cancer Referral
+
+NOFOM Eval maps two structured intake formats to a common encounter record. The demo compares each scripted referral with a simulated urgency label — scheduled, priority or immediate. One incomplete encounter remains unanswered and is flagged for human review.
+
+*This demonstration uses synthetic encounters, simulated reference labels and scripted predictions to verify evaluation functionality. No patient data or clinical model inference was involved. Results do not establish clinical effectiveness.*
+
+| Measurement | Result |
+|---|---:|
+| Synthetic encounters | 24 |
+| Input formats | 2 |
+| Ordered urgency categories | 3 |
+| Assessment coverage | 23/24 (95.83%) |
+| Exact agreement among answered encounters | 17/23 (73.91%) |
+| Quadratic weighted kappa among answered encounters | 0.599 |
+| Under-prioritized encounters | 3 |
+| Over-prioritized encounters | 3 |
+| Incomplete assessments | 1 |
+
+Run the [reproducible demo](examples/childhood-referral/README.md) from the repository root with Python 3. It checks the results against the saved report before printing them.
+
+```sh
+python3 examples/childhood-referral/demo.py
+```
+
 ## Citation
 
 When citing NOFOM Eval, credit the presentation that introduced the evaluation harness:

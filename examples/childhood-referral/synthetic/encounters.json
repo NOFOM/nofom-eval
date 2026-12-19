@@ -1,0 +1,235 @@
+[
+  {
+    "band": "15-19",
+    "complete": true,
+    "duration": "short",
+    "key": "FIC-9050693",
+    "signals": [
+      "finding-Y",
+      "finding-X"
+    ],
+    "site": "A"
+  },
+  {
+    "band": "15-19",
+    "complete": true,
+    "duration": "unknown",
+    "key": "FIC-9334033",
+    "signals": [
+      "finding-Y",
+      "finding-Z",
+      "finding-X"
+    ],
+    "site": "A"
+  },
+  {
+    "age_group": "10-14",
+    "course": "U",
+    "encounter": "FIC-6002216",
+    "form_status": "ok",
+    "observation_codes": "finding-Z|finding-W|finding-Y",
+    "site": "B"
+  },
+  {
+    "band": "15-19",
+    "complete": true,
+    "duration": "persistent",
+    "key": "FIC-1754511",
+    "signals": [
+      "finding-Y",
+      "finding-Z"
+    ],
+    "site": "A"
+  },
+  {
+    "age_group": "15-19",
+    "course": "U",
+    "encounter": "FIC-5633470",
+    "form_status": "ok",
+    "observation_codes": "finding-Y",
+    "site": "B"
+  },
+  {
+    "age_group": "15-19",
+    "course": "U",
+    "encounter": "FIC-9660010",
+    "form_status": "ok",
+    "observation_codes": "finding-Z|finding-Y",
+    "site": "B"
+  },
+  {
+    "age_group": "5-9",
+    "course": "U",
+    "encounter": "FIC-6224404",
+    "form_status": "ok",
+    "observation_codes": "finding-Z|finding-W",
+    "site": "B"
+  },
+  {
+    "band": "0-4",
+    "complete": true,
+    "duration": "unknown",
+    "key": "FIC-4053844",
+    "signals": [
+      "finding-W",
+      "finding-X",
+      "finding-Y"
+    ],
+    "site": "A"
+  },
+  {
+    "age_group": "10-14",
+    "course": "P",
+    "encounter": "FIC-8467049",
+    "form_status": "ok",
+    "observation_codes": "finding-X|finding-Y",
+    "site": "B"
+  },
+  {
+    "band": "0-4",
+    "complete": true,
+    "duration": "persistent",
+    "key": "FIC-1945877",
+    "signals": [
+      "finding-X",
+      "finding-Z",
+      "finding-Y"
+    ],
+    "site": "A"
+  },
+  {
+    "band": "0-4",
+    "complete": true,
+    "duration": "unknown",
+    "key": "FIC-8160541",
+    "signals": [
+      "finding-Z",
+      "finding-W"
+    ],
+    "site": "A"
+  },
+  {
+    "band": "15-19",
+    "complete": true,
+    "duration": "unknown",
+    "key": "FIC-8374285",
+    "signals": [
+      "finding-X",
+      "finding-W"
+    ],
+    "site": "A"
+  },
+  {
+    "age_group": "5-9",
+    "course": "P",
+    "encounter": "FIC-3378382",
+    "form_status": "partial",
+    "observation_codes": "finding-Y|finding-Z|finding-X",
+    "site": "B"
+  },
+  {
+    "age_group": "10-14",
+    "course": "P",
+    "encounter": "FIC-8923222",
+    "form_status": "ok",
+    "observation_codes": "finding-Z|finding-Y|finding-W",
+    "site": "B"
+  },
+  {
+    "age_group": "5-9",
+    "course": "P",
+    "encounter": "FIC-8349027",
+    "form_status": "ok",
+    "observation_codes": "finding-Z|finding-W",
+    "site": "B"
+  },
+  {
+    "band": "5-9",
+    "complete": true,
+    "duration": "unknown",
+    "key": "FIC-5596297",
+    "signals": [
+      "finding-Z"
+    ],
+    "site": "A"
+  },
+  {
+    "age_group": "15-19",
+    "course": "P",
+    "encounter": "FIC-6951689",
+    "form_status": "ok",
+    "observation_codes": "finding-Y|finding-W",
+    "site": "B"
+  },
+  {
+    "band": "5-9",
+    "complete": true,
+    "duration": "persistent",
+    "key": "FIC-3920760",
+    "signals": [
+      "finding-W",
+      "finding-Y",
+      "finding-X"
+    ],
+    "site": "A"
+  },
+  {
+    "band": "10-14",
+    "complete": true,
+    "duration": "persistent",
+    "key": "FIC-8675409",
+    "signals": [
+      "finding-X",
+      "finding-Z"
+    ],
+    "site": "A"
+  },
+  {
+    "band": "15-19",
+    "complete": true,
+    "duration": "unknown",
+    "key": "FIC-4006854",
+    "signals": [
+      "finding-X",
+      "finding-W",
+      "finding-Y"
+    ],
+    "site": "A"
+  },
+  {
+    "age_group": "5-9",
+    "course": "S",
+    "encounter": "FIC-1976018",
+    "form_status": "ok",
+    "observation_codes": "finding-Z|finding-Y|finding-X",
+    "site": "B"
+  },
+  {
+    "band": "15-19",
+    "complete": true,
+    "duration": "unknown",
+    "key": "FIC-3617735",
+    "signals": [
+      "finding-W",
+      "finding-Y",
+      "finding-Z"
+    ],
+    "site": "A"
+  },
+  {
+    "age_group": "10-14",
+    "course": "S",
+    "encounter": "FIC-1325944",
+    "form_status": "ok",
+    "observation_codes": "finding-X|finding-W|finding-Y",
+    "site": "B"
+  },
+  {
+    "age_group": "10-14",
+    "course": "P",
+    "encounter": "FIC-7525870",
+    "form_status": "ok",
+    "observation_codes": "finding-X|finding-Y",
+    "site": "B"
+  }
+]
