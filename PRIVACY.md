@@ -8,7 +8,7 @@ The scorer reads local files and writes an aggregate JSON report to the operator
 
 The standalone workflow has no callback to Flapmax. The separately invoked AWS queue worker and any operator-managed deployment require their own assessment of data flows and legal obligations. Do not send patient data in project issues or support requests.
 
-The software demonstration uses synthetic inputs. Before any deployment involving personal or clinical data, the deploying organization must assess applicable law, authorization, safeguards, retention and disclosure for its intended use.
+The CLI example uses synthetic inputs. The separate [retinal benchmark](research/idrid/README.md) retrieves public research assets and publishes aggregate diagnostics in GitHub Actions. The model executes offline. Use only the specified public assets in that workflow. Before any deployment involving personal or clinical data, the deploying organization must assess applicable law, authorization, safeguards, retention and disclosure for its intended use.
 
 See [security and privacy controls](SECURITY.md) and the [operator guide](docs/OPERATOR.md).
 

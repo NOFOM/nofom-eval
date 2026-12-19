@@ -1,0 +1,10 @@
+{
+ "model.onnx": {
+  "url": "https://raw.githubusercontent.com/stromplayz/retinaedge-dr-playground/946bdc6c6a2d4f678795f26b451a837230a3132a/models/dr_s5fusion_soup.qdq.onnx",
+  "sha256": "74ef6883ba7784e9b7a188c711c5d21087a64cd9f2be645c1146e521cab548f2"
+ },
+ "onnxruntime_c_api.h": {
+  "url": "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.21.0/include/onnxruntime/core/session/onnxruntime_c_api.h",
+  "sha256": "7783e9664bdb0b1b36145b5c8587dd1bc9a399aa000edf2e3dd03003cafc6882"
+ }
+}
