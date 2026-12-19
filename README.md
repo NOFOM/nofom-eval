@@ -21,18 +21,27 @@ See [operator documentation](docs/OPERATOR.md), [security](SECURITY.md), and [up
 
 On 18 December 2026, NOFOM Eval returned **identical grades for all 30 images in each of eight paired runs**. We used the public [GI-AI4H IDRiD task](https://dev.oci.ai4h.net/evaluation/idrid-dr-grading) and selected a frozen [RetinaEdge-DR](https://github.com/stromplayz/retinaedge-dr-playground/tree/946bdc6c6a2d4f678795f26b451a837230a3132a) model. Each pair used the same container image digest, inputs and preprocessing in the plaintext control and the [sealed runner](https://github.com/NOFOM/nofom-eval/tree/436806c3a06d3df19910317544a67eb597fe3964).
 
-| Measurement | Plaintext | Sealed |
-|---|---:|---:|
-| Images graded per run | 30/30 | 30/30 |
-| Median inference per image | 3.859 ms | 3.889 ms |
-| Median time for the full 30-image job | 3.089 s | 3.747 s |
-| Median process CPU time per batch | 356.93 ms | 356.57 ms |
-| Median peak process memory | 74.78 MiB | 74.75 MiB |
-| Network traffic inside the model container | 0 bytes | 0 bytes |
+| Measurement | Plaintext | Sealed | Δ (Sealed vs. Plaintext) |
+|---|---:|---:|---:|
+| Images graded per run | 30/30 | 30/30 | No change |
+| Median inference per image | 3.859 ms | 3.889 ms | **+0.78%** |
+| Median time for the full 30-image job | 3.089 s | 3.747 s | **+21.32%** |
+| Median process CPU time per batch | 356.93 ms | 356.57 ms | −0.10% |
+| Median peak process memory | 74.78 MiB | 74.75 MiB | −0.04% |
+| Network traffic inside the model container | 0 bytes | 0 bytes | No change |
 
-Median inference time increased by **0.8%** in six separate profiling pairs. Full jobs took **21.3%** longer in the eight standard pairs, including local image pull, startup, validation and cleanup. The runner took a median 655 ms to detect container exit. Host registry traffic is outside the model network measurement.
+Percentage changes use unrounded medians. The eight standard pairs measured full job time, including local image pull, startup, validation and cleanup. The runner took a median 655 ms to detect container exit. Six separate profiling pairs measured inference time and resource use. Container traffic excludes host registry traffic.
 
-In a [separate experiment](https://github.com/NOFOM/nofom-eval/actions/runs/50407389097) on another worker, a completion notification with polling as a fallback reduced median job time from 3.337 s to 2.868 s (**14.1%**) across eight pairs. All grades matched. The standard runner still polls once per second.
+### Separate optimization experiment
+
+In [eight paired runs on a different worker](https://github.com/NOFOM/nofom-eval/actions/runs/50407389097), we compared the standard one-second polling interval with a completion notification that falls back to polling. Both used the same 30 images. The standard runner still uses polling.
+
+| Measurement | Standard polling | Notification with polling fallback | Δ vs. standard polling |
+|---|---:|---:|---:|
+| Median time for the full 30-image job | 3.337 s | 2.868 s | **−14.1%** |
+| Grades matching plaintext per run | 30/30 | 30/30 | No change |
+
+### Scope of the results
 
 These results measure agreement between execution modes. The public model produced only two distinct grades and its developers list IDRiD among their datasets. We did not use held-out grades. Clinical accuracy, official scoring and independent review are outside this provider-run comparison.
 
