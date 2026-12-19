@@ -1,7 +1,8 @@
 name: NOFOM public retinal reference
 on:
   push:
-    branches: ['benchmark/idrid-20261218']
+    branches: ['benchmark/idrid-*']
+    paths: ['research/idrid/**', '.github/workflows/retinal.yml']
   workflow_dispatch:
 
 permissions:
@@ -16,6 +17,12 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Check out the runner used for the published comparison
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 436806c3a06d3df19910317544a67eb597fe3964
+          path: .pinned-runner
+          persist-credentials: false
       - name: Set up locked validation tools
         uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
         with:
@@ -26,7 +33,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          NOFOM_SRC="$GITHUB_WORKSPACE" bash research/idrid/run.sh "$RUNNER_TEMP/retinal-docker.json"
+          NOFOM_SRC="$GITHUB_WORKSPACE/.pinned-runner" bash research/idrid/run.sh "$RUNNER_TEMP/retinal-docker.json"
       - name: Retain aggregate comparison
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a

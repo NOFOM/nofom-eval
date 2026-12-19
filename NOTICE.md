@@ -8,7 +8,9 @@ Flapmax (FLAPMX LLC) is the intended steward for NOFOM Eval. The upstream credit
 
 ## Ownership and redistribution
 
-The project LICENSE identifies FLAPMX LLC for its original contributions to NOFOM Eval. Redistribution of the inherited OCI Platform code is permitted under the BSD-3-Clause terms in LICENSE. Dependencies carry their respective licenses. The candidate includes abstract synthetic examples and excludes the canonical clinical schema, retinal benchmark and PAHO-derived clinical assets.
+The project LICENSE identifies FLAPMX LLC for its original contributions to NOFOM Eval. Redistribution of the inherited OCI Platform code is permitted under the BSD-3-Clause terms in LICENSE. Dependencies carry their respective licenses. The standalone package includes abstract synthetic examples. The canonical clinical schema and PAHO-derived clinical assets remain outside the repository.
+
+The [retinal benchmark](research/idrid/README.md) is a separate research workflow. It retrieves the public IDRiD image subset (CC BY 4.0), a public RetinaEdge-DR model and an ONNX Runtime header at run time. The benchmark documentation credits the sources and links to the license terms. Model weights, retinal images and held-out grades are not bundled.
 
 <!--
 SPDX-FileCopyrightText: 2026 Flapmax (FLAPMX LLC)
