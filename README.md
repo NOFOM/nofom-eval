@@ -17,7 +17,9 @@ The example covers four of five indexed items and scores three correctly. The re
 
 See [operator documentation](docs/OPERATOR.md), [security](SECURITY.md), and [upstream attribution](NOTICE.md), and the [software bill of materials](sbom.cdx.json).
 
-## Phase 1 retinal benchmark
+<a name="phase-1-retinal-benchmark"></a>
+
+## Reference Benchmark: **Diabetic Retinopathy**
 
 On 18 December 2026, NOFOM Eval returned **identical grades for all 30 images in each of eight paired runs**. We used the public [GI-AI4H IDRiD task](https://dev.oci.ai4h.net/evaluation/idrid-dr-grading) and selected a frozen [RetinaEdge-DR](https://github.com/stromplayz/retinaedge-dr-playground/tree/946bdc6c6a2d4f678795f26b451a837230a3132a) model. Each pair used the same container image digest, inputs and preprocessing in the plaintext control and the [sealed runner](https://github.com/NOFOM/nofom-eval/tree/436806c3a06d3df19910317544a67eb597fe3964).
 
